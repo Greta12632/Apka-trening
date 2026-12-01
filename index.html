@@ -244,7 +244,10 @@ button{cursor:pointer}
 .inp{height:44px;border:1px solid var(--line2);background:var(--field);color:var(--ink);padding:0 12px;font:600 15px var(--body);width:100%;min-width:0;outline:none;transition:border-color .2s,box-shadow .2s;border-radius:0}
 .inp:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(var(--cyr),.15)}
 .inp::placeholder{color:var(--ink3);font-weight:500}
-input[type=date].inp{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;min-height:44px}
+input[type=date].inp{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;min-height:44px;-webkit-appearance:none;appearance:none;max-width:100%;min-width:0}
+/* iOS gives date inputs an intrinsic min width that pushes dialogs wider than the screen */
+.fld,.fsec,.g2>*,.wrow>*,.dlg>*{min-width:0;max-width:100%}
+.dlg{overflow-x:hidden}
 input[type=date].inp::-webkit-date-and-time-value{margin:0;padding:0;text-align:center;line-height:1.2;min-height:1.2em}
 input[type=date].inp::-webkit-datetime-edit{padding:0;line-height:1.2}
 .cf input[type=date].inp{min-height:38px}
@@ -1291,6 +1294,15 @@ function vFood() {
   const wGoal = (D.tgoals || []).find(g => g.type === 'weight');
   const W60 = [...Array(60)].map((_, j) => { const d = addDays(now, -(59 - j)), k = keyOf(d), f = WL.find(x => x.k === k); return { v: f ? num(f.wt) : null, label: d.getDate() + ' ' + MON[d.getMonth()], val: f ? fmt(num(f.wt), 1) + ' kg' : '', tip: f ? fmt(num(f.wt), 1) + ' kg · ' + d.getDate() + ' ' + MON[d.getMonth()] : '' }; });
   const kd = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v), 1);
+  // weekly (Mon–Sun) average weight, last 8 weeks
+  const ws0 = weekStart(now);
+  const WK = [...Array(8)].map((_, j) => { const s = addDays(ws0, -7 * (7 - j)), a = keyOf(s), b = keyOf(addDays(s, 6)), L = WL.filter(x => x.k >= a && x.k <= b), v = L.length ? sumBy(L, x => num(x.wt)) / L.length : null; return { v, label: s.getDate() + ' ' + MON[s.getMonth()], val: v != null ? fmt(v, 1) + ' kg' : '', tip: v != null ? fmt(v, 1) + ' kg · ' + L.length + ' ' + plural(L.length, 'pomiar', 'pomiary', 'pomiarów') : '' }; });
+  const wThis = WK[7].v, wPrev = WK[6].v, wDiff = wThis != null && wPrev != null ? wThis - wPrev : null;
+  // streak of logged days at or under the kcal goal (today counts only once it is logged)
+  const okDay = k => { const f = F.find(x => x.k === k && num(x.kc)); return f ? num(f.kc) <= goalsEff(k).kcal : null; };
+  let streak = 0; for (let i = okDay(tk) == null ? 1 : 0; ; i++) { if (okDay(keyOf(addDays(now, -i)))) streak++; else break; }
+  let best = 0, run = 0, prevK = null;
+  F.filter(f => num(f.kc)).forEach(f => { const ok = num(f.kc) <= goalsEff(f.k).kcal, cont = prevK && keyOf(addDays(dOf(prevK), 1)) === f.k; run = ok ? (cont ? run + 1 : 1) : 0; prevK = ok ? f.k : null; best = Math.max(best, run); });
   const kcalHero = td ? `<section class="card hero c6">
       ${head('Kalorie · dziś', '', `<span class="chip"><span>cel ${fmt(gk)} kcal</span></span>`)}
       <div class="ringwrap">
@@ -1324,6 +1336,16 @@ function vFood() {
     <section class="card c7">
       ${head('Trend', 'Waga', `<span class="chip"><span>${WL.length} ${plural(WL.length, 'pomiar', 'pomiary', 'pomiarów')}</span></span>`)}
       ${lineChart(W60, wGoal ? { goal: num(wGoal.target), goalTxt: 'cel ' + esc(wGoal.target) + ' kg', labels: 5 } : { labels: 5 })}
+    </section>
+    <section class="card c7">
+      ${head('Średnia tygodniowa', 'Waga')}
+      ${lineChart(WK, { labels: 4, h: 160 })}
+      <div class="score"><div><span>Ten tydzień</span><b>${wThis != null ? fmt(wThis, 1) + ' kg' : '—'}</b></div><div><span>Poprzedni</span><b>${wPrev != null ? fmt(wPrev, 1) + ' kg' : '—'}</b></div><div><span>Zmiana</span><b class="${wDiff == null ? '' : wDiff <= 0 ? 'up' : 'dn'}">${wDiff != null ? kd(wDiff) + ' kg' : '—'}</b></div></div>
+    </section>
+    <section class="card hero c5">
+      ${head('Seria', 'Kalorie w limicie')}
+      <div class="big"><b>${N(streak)}</b><small>${plural(streak, 'dzień', 'dni', 'dni')}</small></div>
+      <div class="score"><div><span>Rekord</span><b>${N(best)} ${plural(best, 'dzień', 'dni', 'dni')}</b></div><div><span>Cel</span><b>${fmt(gk)} kcal</b></div></div>
     </section>
     ${mtile('Śr. kalorie · 7 dni', avgK ? N(avgK) + ' kcal' : '—')}
     ${mtile('Śr. białko · 7 dni', avgB ? N(avgB) + ' g' : '—')}
