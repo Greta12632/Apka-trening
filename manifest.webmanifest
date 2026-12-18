@@ -1,13 +1,13 @@
 {
-  "name": "Ascent Training Lab",
-  "short_name": "Ascent",
+  "name": "Overload",
+  "short_name": "Overload",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#05090f",
-  "theme_color": "#05090f",
+  "background_color": "#09060e",
+  "theme_color": "#09060e",
   "icons": [
-    { "src": "icon-180.png?v=2", "sizes": "180x180", "type": "image/png" },
-    { "src": "icon-512.png?v=2", "sizes": "512x512", "type": "image/png" }
+    { "src": "icon-180.png?v=3", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png?v=3", "sizes": "512x512", "type": "image/png" }
   ]
 }
