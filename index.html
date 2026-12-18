@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#09060e">
+<meta name="theme-color" content="#050505">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Overload">
+<meta name="apple-mobile-web-app-title" content="Lift">
 <meta name="format-detection" content="telephone=no">
-<link rel="apple-touch-icon" href="icon-180.png?v=3">
-<link rel="icon" type="image/png" href="icon-180.png?v=3">
+<link rel="apple-touch-icon" href="icon-180.png?v=4">
+<link rel="icon" type="image/png" href="icon-180.png?v=4">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Overload</title>
+<title>Lift</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -44,6 +44,11 @@ html.th-ember body::after{content:"";position:fixed;inset:0;pointer-events:none;
 html.th-ember .hero{background:repeating-linear-gradient(-58deg,rgba(251,146,60,.06) 0 2px,transparent 2px 16px),radial-gradient(500px 260px at 100% 0%,rgba(249,115,22,.22),transparent 70%),linear-gradient(160deg,var(--hero),var(--p1) 75%)}
 html.th-ember .big b{background:linear-gradient(180deg,#fff,#fed7aa);-webkit-background-clip:text;background-clip:text}
 html.th-ember .top::after{background:linear-gradient(90deg,#fb923c,#ef4444 30%,transparent 70%)}
+/* Mono theme (default): black & white, no colour glow */
+html.th-mono{--bg:#050505;--p1:#0f0f10;--p2:#151516;--p3:#1e1e20;--field:#0a0a0b;--lnr:255,255,255;--bgr:5,5,5;--hero:#18181a;--dlg:#161618;--tst:#1c1c1e;--tst2:#0c0c0d;--ink:#fafafa;--ink2:#a1a1aa;--ink3:#8b8b93}
+html.th-mono body::before{background:radial-gradient(1000px 600px at 90% -12%,rgba(255,255,255,.06),transparent 62%),repeating-linear-gradient(90deg,transparent 0 119px,rgba(255,255,255,.025) 119px 120px)}
+html.th-mono .hero{background:radial-gradient(500px 260px at 100% 0%,rgba(255,255,255,.06),transparent 70%),linear-gradient(160deg,var(--hero),var(--p1) 75%)}
+html.th-mono .big b{background:none;color:#fff;-webkit-text-fill-color:#fff}
 /* Neon theme (default): plum-black surfaces, pink → violet glow */
 html.th-neon{--bg:#09060e;--p1:#130c1b;--p2:#1a1025;--p3:#241634;--field:#0f0916;--lnr:225,175,255;--bgr:9,6,14;--hero:#2a1038;--dlg:#22112f;--tst:#2c1240;--tst2:#13091c;--ink:#fdf0ff;--ink2:#b8a2c9;--ink3:#a08bb3}
 html.th-neon body::before{background:
@@ -406,6 +411,9 @@ select.inp{-webkit-appearance:none;appearance:none;padding-right:44px;background
 .ld.now{background:var(--cy);box-shadow:0 0 0 0 rgba(var(--cyr),.55);animation:pop2 .35s cubic-bezier(.3,1.6,.5,1) forwards,pulse 2s 1.6s infinite}
 .ld::after{content:attr(data-tip);position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;font:700 12px var(--cond);letter-spacing:.06em;padding:4px 8px;background:#03121c;border:1px solid var(--cy);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .15s}
 .ld:hover::after,.ld.show::after{opacity:1}
+.ld.el::after{left:-6px;transform:none}.ld.er::after{left:auto;right:-6px;transform:none}
+.ld.show{transform:scale(1.6);background:var(--cy)}
+.lplot{cursor:pointer}
 .ld:hover{transform:scale(1.5)}
 @keyframes pop2{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--cyr),.55)}70%{box-shadow:0 0 0 10px rgba(var(--cyr),0)}100%{box-shadow:0 0 0 0 rgba(var(--cyr),0)}}
@@ -835,7 +843,7 @@ label.btn{cursor:pointer;display:inline-block}
   .legend{gap:10px;font-size:12px}
   .ghost{display:none}
   /* bottom tab bar */
-  .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(var(--bgr),.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+  .bnav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(var(--bgr),.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
   .bnav::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--cy) 50%,transparent);opacity:.5}
   .bn{position:relative;min-width:0;border:0;background:none;color:var(--ink3);display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 5px;font:700 11px 'Saira Semi Condensed',var(--cond);letter-spacing:.03em;text-transform:uppercase;transition:color .2s}
   .bn span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -909,7 +917,7 @@ label.btn{cursor:pointer;display:inline-block}
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#" data-act="view" data-v="gym" aria-label="Overload"><svg class="blogo" viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--hero)"/><stop offset="1" style="stop-color:var(--bg)"/></linearGradient><radialGradient id="lgG1" cx=".86" cy=".12" r=".65"><stop offset="0" style="stop-color:var(--cy);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--cy);stop-opacity:0"/></radialGradient><radialGradient id="lgG2" cx=".1" cy=".96" r=".6"><stop offset="0" style="stop-color:var(--bl);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--bl);stop-opacity:0"/></radialGradient><linearGradient id="lgM" x1="262" y1="820" x2="762" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--bl)"/><stop offset="1" style="stop-color:var(--cy)"/></linearGradient><linearGradient id="lgT" x1="760" y1="800" x2="780" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--ice)"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgBg)"/><rect width="1024" height="1024" fill="url(#lgG1)"/><rect width="1024" height="1024" fill="url(#lgG2)"/><g transform="translate(-65 37)"><path d="M290 800 330 600H470L430 800Z" fill="url(#lgM)" opacity=".75"/><path d="M465 800 520 470H660L605 800Z" fill="url(#lgM)"/><path d="M640 800 712 300H852L780 800Z" fill="url(#lgT)"/><path d="M700 250 782 150 864 250Z" fill="#ffffff" opacity=".9"/></g></svg><span class="logo">OVERLOAD</span></a>
+  <a class="brand" href="#" data-act="view" data-v="gym" aria-label="Lift"><svg class="blogo" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" style="fill:var(--p2)"/><rect x="196" y="494" width="632" height="36" rx="18" style="fill:var(--cy)"/><rect x="278" y="342" width="84" height="340" rx="30" style="fill:var(--cy)"/><rect x="662" y="342" width="84" height="340" rx="30" style="fill:var(--cy)"/></svg><span class="logo">LIFT</span></a>
   <nav class="tabs" id="tabs" aria-label="Sekcje"></nav>
   <div class="right">
     <span class="wk" id="wk"></span>
@@ -1058,10 +1066,11 @@ function load() {
 function store(d) { try { localStorage.setItem(KEY, JSON.stringify(d || D)); } catch (e) { window.__noStore = true; } }
 let D = load();
 if (!D.tgoals) D.tgoals = [];
-D.prefs = Object.assign({ theme: 'neon', bg: 'navy', motion: true, rest: 120, sound: true, vib: true, wake: true }, D.prefs || {});
-if (!D.prefs.th2) { D.prefs.theme = 'neon'; D.prefs.th2 = 1; store(); }
+D.prefs = Object.assign({ theme: 'mono', bg: 'navy', motion: true, rest: 120, sound: true, vib: true, wake: true }, D.prefs || {});
+if (!D.prefs.th3) { D.prefs.theme = 'mono'; D.prefs.th2 = D.prefs.th3 = 1; store(); }
 /* colour themes: name, accent, accent 2, light accent, accent rgb, accent 2 rgb */
 const THEMES = {
+  mono: ['Mono', '#f4f4f5', '#9ca3af', '#ffffff', '244,244,245', '156,163,175'],
   neon: ['Neon', '#ff3d8b', '#8b5cf6', '#ffc1dc', '255,61,139', '139,92,246'],
   arctic: ['Arktyka', '#22d3ee', '#3b82f6', '#7dd3fc', '34,211,238', '59,130,246'],
   deep: ['Głębia', '#60a5fa', '#6366f1', '#bfdbfe', '96,165,250', '99,102,241'],
@@ -1071,12 +1080,12 @@ const THEMES = {
   ember: ['Żar', '#fb923c', '#ef4444', '#fed7aa', '251,146,60', '239,68,68']
 };
 function applyPrefs() {
-  const P = D.prefs, t = THEMES[P.theme] || THEMES.neon, st = document.documentElement.style;
+  const P = D.prefs, t = THEMES[P.theme] || THEMES.mono, st = document.documentElement.style;
   [['--cy', t[1]], ['--bl', t[2]], ['--ice', t[3]], ['--cyr', t[4]], ['--blr', t[5]]].forEach(x => st.setProperty(x[0], x[1]));
   const oled = P.bg === 'oled';
   [['--bg', '#000000'], ['--p1', '#06090e'], ['--p2', '#0a1019'], ['--p3', '#101926'], ['--field', '#04070b']].forEach(x => { if (oled) st.setProperty(x[0], x[1]); else st.removeProperty(x[0]); });
   document.documentElement.classList.toggle('rm', P.motion === false);
-  Object.keys(THEMES).forEach(k => document.documentElement.classList.toggle('th-' + k, k === (P.theme in THEMES ? P.theme : 'neon')));
+  Object.keys(THEMES).forEach(k => document.documentElement.classList.toggle('th-' + k, k === (P.theme in THEMES ? P.theme : 'mono')));
   const mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.setAttribute('content', oled ? '#000000' : (getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#09060e'));
 }
 applyPrefs();
@@ -1170,20 +1179,15 @@ function lineChart(items, o = {}) {
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--cy)" stop-opacity=".30"/><stop offset="1" style="stop-color:var(--cy)" stop-opacity="0"/></linearGradient></defs>
       <path class="la" d="${d} L ${last[0].toFixed(2)} 100 L ${P[0][0].toFixed(2)} 100 Z" fill="url(#${id})"/>
       <path class="ll" d="${d}" vector-effect="non-scaling-stroke"/></svg>
-    ${P.map((p, j) => `<span class="ld${j === P.length - 1 ? ' now' : ''}" style="left:${p[0]}%;top:${p[1]}%;animation-delay:${(0.4 + j * 0.9 / P.length).toFixed(2)}s" data-tip="${esc(p[2].tip)}"></span>`).join('')}
+    ${P.map((p, j) => `<span class="ld${j === P.length - 1 ? ' now' : ''}${p[0] < 18 ? ' el' : p[0] > 82 ? ' er' : ''}" style="left:${p[0]}%;top:${p[1]}%;animation-delay:${(0.4 + j * 0.9 / P.length).toFixed(2)}s" data-tip="${esc(p[2].tip)}"></span>`).join('')}
     <span class="lv" style="left:${last[0]}%;top:${last[1]}%">${esc(last[2].val)}</span>
   </div><div class="llbls">${items.map((it, i) => (i % step === 0 || i === n - 1) && !(i !== n - 1 && n - 1 - i < step * 0.85) ? `<span class="${i === n - 1 ? 'now' : ''}" style="left:${X(i)}%">${esc(it.label)}</span>` : '').join('')}</div></div>`;
 }
 
 /* ---------- views ---------- */
 function vGym() {
-  const hist = D.workouts.slice().sort(byK).reverse().slice(0, 10);
   return `<div class="grid">
     ${D.active ? liveCard() : startCard()}
-    <section class="card c12">
-      ${head('Historia', 'Ostatnie treningi')}
-      <div class="list">${hist.length ? hist.map(w => { const ne = (w.ex || []).length; return `<div class="row tap" data-act="editent" data-ty="gym" data-id="${esc(w.id)}">${dateBox(w.k)}<div><div class="rn">${esc(w.n)}</div><div class="rm">${ne} ${plural(ne, 'ćwiczenie', 'ćwiczenia', 'ćwiczeń')} · ${w.sets} ${plural(w.sets, 'seria', 'serie', 'serii')}${w.dur ? ' · ' + clock(w.dur * 1000) : ''}</div></div><span></span><span class="rv"></span></div>`; }).join('') : '<div class="empty">Brak treningów</div>'}</div>
-    </section>
   </div>`;
 }
 
@@ -1214,7 +1218,6 @@ function vFood() {
     </section>
     <section class="card c7">
       ${head('Średnia tygodniowa', 'Waga')}
-      ${lineChart(WK, { labels: 4, h: 160 })}
       <div class="score"><div><span>Ten tydzień</span><b>${wThis != null ? fmt(wThis, 1) + ' kg' : '—'}</b></div><div><span>Poprzedni</span><b>${wPrev != null ? fmt(wPrev, 1) + ' kg' : '—'}</b></div><div><span>Zmiana</span><b class="${wDiff == null ? '' : wDiff <= 0 ? 'up' : 'dn'}">${wDiff != null ? kd(wDiff) + ' kg' : '—'}</b></div></div>
     </section>
     <section class="card c5">
@@ -1336,7 +1339,7 @@ function vSettings() {
       </div>
     </section>
     <section class="card c6">
-      ${head('Aplikacja', 'Overload')}
+      ${head('Aplikacja', 'Lift')}
       <div class="kv">
         <div><span>Treningi</span><b>${D.workouts.length}</b></div>
         <div><span>Pomiary wagi</span><b>${weights().length}</b></div>
@@ -1347,19 +1350,19 @@ function vSettings() {
 }
 function exportData() {
   const blob = new Blob([JSON.stringify(D, null, 1)], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'overload-kopia-' + todayK() + '.json';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'lift-kopia-' + todayK() + '.json';
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   toast('Kopia gotowa', a.download, 'down');
 }
 function importData(file) {
   const fr = new FileReader();
   fr.onload = () => {
-    let d; try { d = JSON.parse(fr.result); } catch (e) { toast('To nie jest kopia Overload', 'plik nie dał się odczytać', 'x'); return; }
-    if (!d || !Array.isArray(d.workouts) || !d.plans) { toast('To nie jest kopia Overload', 'brak treningów i planów w pliku', 'x'); return; }
+    let d; try { d = JSON.parse(fr.result); } catch (e) { toast('To nie jest kopia Lift', 'plik nie dał się odczytać', 'x'); return; }
+    if (!d || !Array.isArray(d.workouts) || !d.plans) { toast('To nie jest kopia Lift', 'brak treningów i planów w pliku', 'x'); return; }
     ask('Wczytać kopię?', 'Obecne dane na tym urządzeniu zostaną zastąpione danymi z pliku (' + d.workouts.length + ' treningów).', 'Wczytaj', () => {
       if (d.v === 1) d = migrate(d); if (d.v === 2) d = migrate3(d);
       D = d; D.tgoals = D.tgoals || []; D.food = D.food || []; D.runs = D.runs || [];
-      D.prefs = Object.assign({ theme: 'neon', bg: 'navy', motion: true, rest: 120, sound: true, vib: true, wake: true }, D.prefs || {});
+      D.prefs = Object.assign({ theme: 'mono', bg: 'navy', motion: true, rest: 120, sound: true, vib: true, wake: true }, D.prefs || {});
       applyPrefs(); save(); render(); toast('Kopia wczytana', D.workouts.length + ' treningów', 'check');
     });
   };
@@ -1801,6 +1804,9 @@ const A = {
   },
 };
 document.addEventListener('click', ev => {
+  /* tap anywhere on a line chart → show the nearest day's value */
+  const lp = ev.target.closest('.lplot');
+  if (lp) { const L = [...lp.querySelectorAll('.ld')]; if (L.length) { const x = ev.clientX; let best = L[0], bd = 1e9; L.forEach(d => { const r = d.getBoundingClientRect(), dd = Math.abs(r.left + r.width / 2 - x); if (dd < bd) { bd = dd; best = d; } }); const on = best.classList.contains('show'); document.querySelectorAll('.bt.show, .ld.show').forEach(b => b.classList.remove('show')); if (!on) best.classList.add('show'); } return; }
   const bt = ev.target.closest('.bt, .ld');
   if (bt) { const on = bt.classList.contains('show'); document.querySelectorAll('.bt.show, .ld.show').forEach(b => b.classList.remove('show')); if (!on) bt.classList.add('show'); return; }
   const el = ev.target.closest('[data-act]'); if (!el) return;

@@ -1,13 +1,13 @@
 {
-  "name": "Overload",
-  "short_name": "Overload",
+  "name": "Lift",
+  "short_name": "Lift",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#09060e",
-  "theme_color": "#09060e",
+  "background_color": "#050505",
+  "theme_color": "#050505",
   "icons": [
-    { "src": "icon-180.png?v=3", "sizes": "180x180", "type": "image/png" },
-    { "src": "icon-512.png?v=3", "sizes": "512x512", "type": "image/png" }
+    { "src": "icon-180.png?v=4", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png?v=4", "sizes": "512x512", "type": "image/png" }
   ]
 }
