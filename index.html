@@ -763,6 +763,7 @@ label.btn{cursor:pointer;display:inline-block}
 .live .exh{gap:6px}
 .live .exh .inp{flex:0 1 66%;width:66%;height:28px;font-size:14px;padding:0 6px}
 .live .exh .pw{margin-left:auto;font-size:13px}
+.live .exh .x{margin-left:auto}
 .live .exh .x{width:26px;height:26px}
 .live .lst{grid-template-columns:16px 40px 50px 40px 40px 32px;gap:4px;justify-content:start}
 .live .lst.h{font-size:10px;letter-spacing:.04em}
@@ -1380,7 +1381,7 @@ function prevSets(name, dayName) {
   return w ? exSets(has(w)) : null;
 }
 /* ghost values shown in the empty kg / reps fields so you know what to beat */
-function ghost(name, dayName, si) { const L = prevSets(name, dayName); if (!L || !L.length) return { ph: '', phr: '' }; const s = L[Math.min(si, L.length - 1)]; return { ph: num(s.kg) ? String(s.kg) : '', phr: num(s.r) ? String(s.r) : '' }; }
+function ghost(name, dayName, si) { const L = prevSets(name, dayName); if (!L || !L.length) return { ph: '', phr: '' }; const s = L[Math.min(si, L.length - 1)]; return { ph: isNum(s.kg) ? String(s.kg) : '', phr: num(s.r) ? String(s.r) : '' }; }
 function lastKg(name, si) { return ghost(name, '', si).ph; }
 function liveSuggest() {
   const P = D.plans.gym[D.act.gym] || D.plans.gym[0]; if (!P || !P.days.length) return 0;
@@ -1409,7 +1410,7 @@ function liveCard() {
   if (A2.min) return `<section class="card c12 live mini" id="live">
     <div class="lmini">
       <button class="lmhead" data-act="lvmin" aria-label="Rozwiń dzisiejszy trening"><span class="k"><i class="recdot"></i>Trening w trakcie</span><b>${esc(A2.name)}</b></button>
-      <div class="lmstats"><span>${svg('timer', 13, 2.4)}<b data-clock>${clock(Date.now() - A2.startedAt)}</b></span><span><b data-lt="done">${T.done}</b>/<span data-lt="all">${T.all}</span> serii</span><span><b data-lt="pws">${fmt(T.pws, 1).replace(',0', '')}</b> PWS</span></div>
+      <div class="lmstats"><span>${svg('timer', 13, 2.4)}<b data-clock>${clock(Date.now() - A2.startedAt)}</b></span><span><b data-lt="done">${T.done}</b>/<span data-lt="all">${T.all}</span> serii</span></div>
       <div class="lmact"><button class="btn" data-act="lvmin"><span>${svg('down', 14, 2.4)}<em>Rozwiń</em></span></button><button class="btn pri" data-act="lvfinish"><span>${svg('check', 14, 3)}<em>Zakończ</em></span></button></div>
     </div>
     ${bar}
@@ -1422,13 +1423,13 @@ function liveCard() {
     </div>
     ${bar}
     <div class="lexs">${A2.ex.map((e, ei) => { const st = e.sets.filter(s => s.done); return `<div class="lex${e.sets.length && st.length === e.sets.length ? ' full' : ''}" data-lex="${ei}">
-      <div class="exh"><input class="inp" data-lvn="${ei}" value="${esc(e.n)}" placeholder="Nazwa ćwiczenia" aria-label="Ćwiczenie"><span class="pw"><span data-lpw="${ei}">${fmt(sumBy(st, pwsOf), 1).replace(',0', '')}</span><small>PWS</small></span><button class="x" data-act="lvdelex" data-i="${ei}" aria-label="Usuń ćwiczenie">${svg('x', 12, 2.4)}</button></div>
+      <div class="exh"><input class="inp" data-lvn="${ei}" value="${esc(e.n)}" placeholder="Nazwa ćwiczenia" aria-label="Ćwiczenie"><button class="x" data-act="lvdelex" data-i="${ei}" aria-label="Usuń ćwiczenie">${svg('x', 12, 2.4)}</button></div>
       <div class="lst h"><span>#</span><span>Powt.</span><span>Kg</span><span>RIR</span><span>RPE</span><span>${e.plan ? `<em class="exp" title="plan">${esc(e.plan.s || '?')}×${esc(e.plan.r || '?')}</em>` : ''}</span></div>
       ${e.sets.map((s, si) => `<div class="lst st${s.done ? ' done' : ''}"><span class="sn">${si + 1}</span><input class="inp c" maxlength="3" data-lv="${ei}.${si}.r" value="${esc(s.r)}" placeholder="${esc(s.phr || '0')}" inputmode="numeric" aria-label="Powtórzenia"><input class="inp c" maxlength="5" data-lv="${ei}.${si}.kg" value="${esc(s.kg)}" placeholder="${esc(s.ph || 'kg')}" inputmode="decimal" aria-label="Ciężar"><input class="inp c rr" maxlength="3" data-rr="rir" data-lv="${ei}.${si}.rir" value="${esc(s.rir)}" placeholder="—" inputmode="decimal" aria-label="RIR"><input class="inp c rr" maxlength="3" data-rr="rpe" data-lv="${ei}.${si}.rpe" value="${esc(s.rpe)}" placeholder="—" inputmode="decimal" aria-label="RPE"><button class="ok" data-act="lvdone" data-e="${ei}" data-i="${si}" aria-label="${s.done ? 'Cofnij serię' : 'Seria zrobiona'}" aria-pressed="${s.done}">${svg('check', 18, 3)}</button></div>`).join('')}
       <div class="lrow"><button class="adds" data-act="lvaddset" data-e="${ei}">+ Seria</button>${e.sets.length > 1 ? `<button class="adds" data-act="lvdelset" data-e="${ei}">− Ostatnia</button>` : ''}</div>
     </div>`; }).join('')}</div>
     <button class="addrow lxadd" data-act="lvaddex">+ Dodaj ćwiczenie</button>
-    <div class="lbot"><span class="lsum">Tonaż <b data-lt="ton">${fmt(T.ton)}</b> kg · PWS <b data-lt="pws">${fmt(T.pws, 1).replace(',0', '')}</b></span><div class="lbtn"><button class="btn del" data-act="lvcancel"><span><em>Przerwij</em></span></button><button class="btn pri lfin" data-act="lvfinish"><span>${svg('check', 15, 3)}<em>Zakończ trening</em></span></button></div></div>
+    <div class="lbot"><span class="lsum">Tonaż <b data-lt="ton">${fmt(T.ton)}</b> kg</span><div class="lbtn"><button class="btn del" data-act="lvcancel"><span><em>Przerwij</em></span></button><button class="btn pri lfin" data-act="lvfinish"><span>${svg('check', 15, 3)}<em>Zakończ trening</em></span></button></div></div>
   </section>`;
 }
 function startCard() {
@@ -1525,7 +1526,7 @@ function mWorkout() {
       <label class="fld">Data<input class="inp" type="date" data-m="date" value="${m.date}"></label>
     </div>`;
   const exs = m.ex.map((e, ei) => `<div class="exb">
-      <div class="exh"><input class="inp" data-exn="${ei}" value="${esc(e.n)}" placeholder="Nazwa ćwiczenia" aria-label="Ćwiczenie"><span class="pw"><span data-pw="${ei}">${fmt(exStats(e).pws, 1).replace(',0', '')}</span><small>PWS</small></span><button class="x" data-act="exdel" data-i="${ei}" aria-label="Usuń ćwiczenie">${svg('x', 13, 2.4)}</button></div>
+      <div class="exh"><input class="inp" data-exn="${ei}" value="${esc(e.n)}" placeholder="Nazwa ćwiczenia" aria-label="Ćwiczenie"><button class="x" data-act="exdel" data-i="${ei}" aria-label="Usuń ćwiczenie">${svg('x', 13, 2.4)}</button></div>
       ${e.plan ? `<span class="exp">plan: ${esc(e.plan.s || '?')} × ${esc(e.plan.r || '?')}${isNum(e.plan.rir) ? ' · RIR ' + esc(e.plan.rir) : ''}</span>` : ''}
       <div class="st h"><span>#</span><span>Powt.</span><span>Kg</span><span>RIR</span><span>RPE</span><span></span></div>
       ${e.sets.map((s, si) => `<div class="st"><span class="sn">${si + 1}</span><input class="inp c${chg(e, 'r', s.r)}" data-st="${ei}.${si}.r" data-plan="${esc(e.plan ? e.plan.r : '')}" value="${esc(s.r)}" placeholder="0" inputmode="numeric" aria-label="Powtórzenia"><input class="inp c${chg(e, 'kg', s.kg)}" data-st="${ei}.${si}.kg" data-plan="${esc(e.plan ? e.plan.kg : '')}" value="${esc(s.kg)}" placeholder="${esc(s.ph || 'kg')}" inputmode="decimal" aria-label="Ciężar"><input class="inp c rr${chg(e, 'rir', s.rir)}" data-rr="rir" data-st="${ei}.${si}.rir" data-plan="${esc(e.plan ? e.plan.rir : '')}" value="${esc(s.rir)}" placeholder="—" inputmode="decimal" aria-label="RIR"><input class="inp c rr" data-rr="rpe" data-st="${ei}.${si}.rpe" value="${esc(s.rpe)}" placeholder="—" inputmode="decimal" aria-label="RPE"><button class="x" data-act="setdel" data-e="${ei}" data-i="${si}" aria-label="Usuń serię">${svg('x', 12, 2.4)}</button></div>`).join('')}
@@ -1535,8 +1536,8 @@ function mWorkout() {
     ${m.ex.length ? exs : (add ? `<p class="note">Ten dzień nie ma jeszcze ćwiczeń.</p><button class="btn" data-act="goplan"><span><em>Przejdź do planów</em></span></button>` : '')}
     <button class="addrow" data-act="exadd">+ Dodaj ćwiczenie</button>
     ${add && m.ex.some(e => e.plan) ? '<span class="ehint"><i></i>zmienione względem planu</span>' : ''}
-    <p class="pwsinfo">PWS na serię = 5 − RIR (maks. tyle, ile powtórzeń). RIR i RPE uzupełniają się same: RPE = 10 − RIR.</p>
-    <div class="tot"><span>Tonaż · <b data-tot="ton">0</b> kg</span><span>Serie · <b data-tot="sets">0</b></span><span>PWS · <b data-tot="pws">0</b></span></div>`;
+    <p class="pwsinfo">RIR i RPE uzupełniają się same: RPE = 10 − RIR.</p>
+    <div class="tot"><span>Tonaż · <b data-tot="ton">0</b> kg</span><span>Serie · <b data-tot="sets">0</b></span></div>`;
   return dlg('Siłownia', add ? 'Dodaj trening' : 'Edytuj trening', body, `${add ? "" : `<button class="btn del" data-act="delent" data-ty="gym" data-id="${esc(m.id)}"><span><em>Usuń</em></span></button>`}<button class="btn pri" data-act="savewk"><span><em>${add ? 'Zapisz trening' : 'Zapisz zmiany'}</em></span></button>`, true);
 }
 function updWk() {
@@ -1784,13 +1785,13 @@ const A = {
   setdel: el => { const e = S.m.ex[+el.dataset.e]; e.sets.splice(+el.dataset.i, 1); if (!e.sets.length) e.sets.push({ r: '', kg: '', rir: '', rpe: '' }); renderModal(); },
   savewk: () => {
     const m = S.m, ex = cleanEx(m.ex); if (!ex.length) return;
-    if (m.mode === 'edit') { const w = D.workouts.find(x => x.id === m.id); if (!w) return closeModal(); const nw = mkW(m.date || w.k, m.n || 'Trening', ex); nw.id = w.id; D.workouts = D.workouts.map(x => x.id === w.id ? nw : x); S.dk = nw.k; save(); closeModal(); render(); toast('Zmiany zapisane', nw.n + ' · ' + fmt(nw.pws) + ' PWS', 'check'); checkGoals(); return; }
+    if (m.mode === 'edit') { const w = D.workouts.find(x => x.id === m.id); if (!w) return closeModal(); const nw = mkW(m.date || w.k, m.n || 'Trening', ex); nw.id = w.id; D.workouts = D.workouts.map(x => x.id === w.id ? nw : x); S.dk = nw.k; save(); closeModal(); render(); toast('Zmiany zapisane', nw.n, 'check'); checkGoals(); return; }
     const before = {}; prStats(D.workouts).list.forEach(p => { before[p.n] = p.e1; });
     const { day } = planDay(); const nw = mkW(m.date || todayK(), (day && day.name) || 'Trening', ex);
     D.workouts.push(nw); D.act.gym = m.plan; save(); closeModal(); go(S.view === 'data' ? 'data' : 'gym');
     const prs = ex.map(e => ({ n: e.n, e1: Math.max(0, ...exSets(e).map(e1rm)) })).filter(p => before[p.n] && p.e1 > before[p.n] + 0.01);
     if (prs.length) { toast('Nowy rekord!', prs[0].n + ' · szac. 1RM ' + fmt(prs[0].e1) + ' kg', 'star', 'pr'); burst(['#c4ff4d', '#22d3ee', '#ffffff']); }
-    else toast('Trening zapisany', fmt(nw.ton) + ' kg · ' + fmt(nw.pws) + ' PWS · ' + nw.sets + ' ' + plural(nw.sets, 'seria', 'serie', 'serii'), 'check');
+    else toast('Trening zapisany', nw.sets + ' ' + plural(nw.sets, 'seria', 'serie', 'serii'), 'check');
     checkGoals();
   },
   goplan: () => { closeModal(); S.ptype = 'gym'; go('plan'); },
